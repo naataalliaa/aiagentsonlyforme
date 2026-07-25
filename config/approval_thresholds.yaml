@@ -1,0 +1,7 @@
+# Section 2 (Agent 1 & 3) decision rules, made configurable rather than hard-coded.
+min_opportunity_score: 60      # Below this, Market Intelligence archives as "not pursued".
+high_risk_score: 70            # At/above this, Market Intelligence auto-flags risk_screenings.
+diversification_niche_share_cap: 0.35   # Max share of revenue any single niche should hold (Agent 5).
+max_concurrent_in_development: 5        # "Development capacity" ceiling (Agent 1 workflow step 3) —
+                                         # the owner's agent-hours/budget ceiling, approximated as a
+                                         # cap on simultaneously-approved, in-flight opportunities.

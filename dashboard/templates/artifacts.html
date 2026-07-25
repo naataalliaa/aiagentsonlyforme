@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Artifacts — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Saved Artifacts</h1>
+  <p class="subtle">Generated files (research reports, drafted copy, exported content) — spec Section 3.3:
+    large artifacts are stored on disk with a reference row here, never only in a chat session.</p>
+  {% if not artifacts %}
+    <p class="empty">No artifacts saved yet.</p>
+  {% else %}
+    <table>
+      <thead><tr><th>ID</th><th>Type</th><th>Linked record</th><th>Preview / path</th><th>Created</th></tr></thead>
+      <tbody>
+        {% for a in artifacts %}
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>{{ a.artifact_type }}</td>
+          <td>{{ a.related_table }} #{{ a.related_id }}</td>
+          <td class="wrap">
+            {% if a._is_image %}
+              <img class="thumbnail-small" src="/artifacts/{{ a.id }}/file" alt="artifact {{ a.id }}">
+            {% endif %}
+            <code>{{ a.storage_path }}</code>
+          </td>
+          <td>{{ a.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

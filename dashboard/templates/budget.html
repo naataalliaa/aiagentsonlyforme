@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Budget — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Today's Budget Ledger</h1>
+  <p class="subtle">Daily USD caps per agent are set in config/budget_limits.yaml (spec Section 5.5).</p>
+  {% if not budget_rows %}
+    <p class="empty">No spend recorded yet today.</p>
+  {% else %}
+    <table>
+      <thead><tr><th>Agent</th><th>Tokens Used</th><th>USD Spent</th></tr></thead>
+      <tbody>
+        {% for b in budget_rows %}
+        <tr><td>{{ b.agent_name }}</td><td>{{ b.tokens_used }}</td><td>${{ "%.4f"|format(b.usd_spent) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

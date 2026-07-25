@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Digest — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Daily Digest</h1>
+  <p class="subtle">Spec Section 5.6 minimum viable version — generated on a schedule (or on demand below),
+    saved under <code>digests/</code>. No email provider is configured, so this is the delivery
+    surface for now instead of an inbox.</p>
+
+  <form method="post" action="/digest/generate">
+    <button type="submit" class="btn btn-approve">Generate now</button>
+  </form>
+
+  {% if not latest_content %}
+    <p class="empty">No digest generated yet.</p>
+  {% else %}
+    <p class="subtle">Showing: {{ latest_path }}</p>
+    <div class="card"><pre class="wrap">{{ latest_content }}</pre></div>
+  {% endif %}
+{% endblock %}

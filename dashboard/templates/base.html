@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Digital Product Intelligence Platform{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Digital Product Intelligence Platform</div>
+    <nav>
+      <a href="/">Pipeline</a>
+      <a href="/approvals">Approvals{% if pending_count %} <span class="badge">{{ pending_count }}</span>{% endif %}</a>
+      <a href="/products">Products</a>
+      <a href="/budget">Budget</a>
+      <a href="/artifacts">Artifacts</a>
+      <a href="/digest">Digest</a>
+      <a href="/decisions">Decision Log</a>
+    </nav>
+  </header>
+
+  {% if kill_switch %}
+  <div class="banner banner-danger">
+    Kill switch is ENGAGED (KILL_SWITCH_ENGAGED=true). No agent may spend money, publish, or take
+    real-world action right now. Research-only. Set it back to false in .env to resume.
+  </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

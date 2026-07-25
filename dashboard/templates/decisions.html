@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Decision Log — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Recent Agent Decisions</h1>
+  <p class="subtle">The audit trail spec Section 1.1 requires — every decision, with its reasoning and inputs.</p>
+  {% if not decisions %}
+    <p class="empty">No decisions logged yet.</p>
+  {% else %}
+    {% for d in decisions %}
+    <div class="card">
+      <div class="card-header">
+        <strong>{{ d.agent_name }}</strong> — {{ d.decision_type }}
+        <span class="subtle">{{ d.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+      </div>
+      {% if d.reasoning %}<p class="wrap">{{ d.reasoning }}</p>{% endif %}
+      <details>
+        <summary>Inputs / Output</summary>
+        <pre class="wrap">{{ d.inputs }}</pre>
+        <pre class="wrap">{{ d.output }}</pre>
+      </details>
+    </div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

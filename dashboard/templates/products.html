@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Products — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Products</h1>
+  <p class="subtle">Milestone 4 pipeline: concept &rarr; content &rarr; design &rarr; QA (gated) &rarr; listing &rarr; publish.</p>
+  {% if not products %}
+    <p class="empty">No products yet. These get created once an opportunity is approved and the
+      product pipeline pass runs (<code>python main.py product-pipeline-once</code>).</p>
+  {% else %}
+    {% for p in products %}
+    <div class="card">
+      <div class="card-header">
+        <strong>#{{ p.id }}</strong> — {{ p.title }}
+        <span class="subtle">v{{ p.content_version }} · {{ p.lifecycle_stage }} · {{ p.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+      </div>
+
+      <p>
+        Design plan: {% if p.design_asset_refs %}<span class="pill pill-pursued">drafted</span>{% else %}<span class="pill">pending</span>{% endif %}
+        &nbsp;·&nbsp;
+        QA:
+        {% if p._qa %}
+          {% if p._qa.passed %}<span class="pill pill-pursued">passed (v{{ p._qa.content_version }})</span>
+          {% else %}<span class="pill pill-rejected">failed (v{{ p._qa.content_version }})</span>{% endif %}
+        {% else %}<span class="pill">pending</span>{% endif %}
+      </p>
+
+      {% if p._thumbnail %}
+        <img class="thumbnail" src="/artifacts/{{ p._thumbnail.id }}/file" alt="Generated thumbnail for {{ p.title }}">
+      {% endif %}
+
+      <p class="downloads">
+        {% if p._bundle %}<a class="btn btn-approve" href="/artifacts/{{ p._bundle.id }}/file">Download all (.zip)</a>{% endif %}
+        {% if p._pdf %}<a class="btn" href="/artifacts/{{ p._pdf.id }}/file" target="_blank">PDF</a>{% endif %}
+        {% if p._xlsx %}<a class="btn" href="/artifacts/{{ p._xlsx.id }}/file">Excel</a>{% endif %}
+        {% if p._docx %}<a class="btn" href="/artifacts/{{ p._docx.id }}/file">Word</a>{% endif %}
+        {% if p._epub %}<a class="btn" href="/artifacts/{{ p._epub.id }}/file">EPUB</a>{% endif %}
+      </p>
+
+      {% if p._listings %}
+        <p class="subtle">Listings:</p>
+        <ul>
+          {% for l in p._listings %}
+          <li>{{ l.marketplace }} — <span class="pill pill-{{ l.status }}">{{ l.status }}</span> — {{ l.title }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <details>
+        <summary>Content / design details</summary>
+        <pre class="wrap">{{ p.content }}</pre>
+        {% if p.design_asset_refs %}<pre class="wrap">{{ p.design_asset_refs }}</pre>{% endif %}
+        {% if p._qa %}<pre class="wrap">QA issues: {{ p._qa.issues }}</pre>{% endif %}
+      </details>
+    </div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

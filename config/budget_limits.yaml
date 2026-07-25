@@ -1,0 +1,17 @@
+# Daily USD spend cap per agent (Section 5.5). An agent that hits its cap stops
+# making LLM calls and logs an alert rather than continuing silently.
+default_daily_usd_cap: 2.00
+
+agents:
+  market_research: 3.00
+  market_intelligence: 3.00
+  ceo: 1.00
+  innovation_ideation: 2.00
+  product_development: 3.00
+  design_visual_production: 1.50
+  quality_assurance: 1.50
+  seo_listing_optimization: 1.50
+  publishing_distribution: 0.50
+  financial_forecasting: 1.50
+  risk_legal_compliance: 1.00
+  pricing_strategy: 1.00

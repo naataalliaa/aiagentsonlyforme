@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Pipeline — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Opportunity Pipeline</h1>
+  {% if not opportunities %}
+    <p class="empty">No opportunities yet. Run <code>python -m orchestrator.scheduler</code> to start the research loop.</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Niche</th><th>Customer Problem</th><th>Source</th>
+          <th>Demand</th><th>Competition</th><th>Trend</th><th>Status</th><th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in opportunities %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.niche }}</td>
+          <td class="wrap">{{ o.customer_problem }}</td>
+          <td>{{ o.source_channel }}</td>
+          <td>{{ o.estimated_demand }}</td>
+          <td>{{ o.competition_level }}</td>
+          <td>{{ o.trend_direction }}</td>
+          <td><span class="pill pill-{{ o.status }}">{{ o.status }}</span></td>
+          <td>{{ o.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

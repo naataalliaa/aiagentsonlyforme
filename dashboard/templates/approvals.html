@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Approvals — Digital Product Intelligence Platform{% endblock %}
+{% block content %}
+  <h1>Pending Approvals</h1>
+  <p class="subtle">Nothing here executes automatically (spec Section 5.5) — every item waits for your decision.</p>
+  {% if not approvals %}
+    <p class="empty">Nothing pending right now.</p>
+  {% else %}
+    {% for a in approvals %}
+    <div class="card">
+      <div class="card-header">
+        <strong>#{{ a.id }}</strong> — {{ a.related_table }} #{{ a.related_id }}
+        <span class="subtle">requested by {{ a.requested_by_agent }} on {{ a.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+      </div>
+      <p class="wrap">{{ a.reason }}</p>
+      <form method="post" action="/approvals/{{ a.id }}/decide">
+        <button type="submit" name="decision" value="approve" class="btn btn-approve">Approve</button>
+        <button type="submit" name="decision" value="reject" class="btn btn-reject">Reject</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% endif %}
+{% endblock %}
